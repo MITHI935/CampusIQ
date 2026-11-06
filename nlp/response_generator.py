@@ -31,8 +31,8 @@ FALLBACK_MESSAGES = {
 }
 
 DEFAULT_QUICK_REPLIES = [
-    "Courses Offered", "BCA Fee", "Eligibility Criteria", "Admission Dates", 
-    "Scholarships", "Hostel Facilities", "Placements", "Contact Office"
+    "Courses Offered", "🧮 Fee Calculator", "⚔️ Compare Courses", "BCA Fee", 
+    "Eligibility Criteria", "Admission Dates", "Scholarships", "Hostel Facilities", "Placements"
 ]
 
 def get_followup_suggestions(intent: str, course: str | None) -> list[str]:
@@ -41,17 +41,17 @@ def get_followup_suggestions(intent: str, course: str | None) -> list[str]:
         return [
             f"{course} Fees",
             f"{course} Eligibility",
-            f"{course} Details",
-            "Admission Process",
+            "🧮 Fee Calculator",
+            "⚔️ Compare Courses",
             "Scholarships",
-            "Hostel Facility"
+            "Admission Process"
         ]
     if intent in ("fees", "scholarships"):
-        return ["Scholarship Options", "Admission Dates", "Hostel Fees", "List of Courses"]
+        return ["🧮 Fee Calculator", "Scholarship Options", "Admission Dates", "Hostel Fees", "List of Courses"]
     if intent in ("list_courses", "course_details"):
-        return ["BCA Details", "B.Tech CSE Fee", "MCA Eligibility", "Admission Process"]
+        return ["⚔️ Compare Courses", "BCA Details", "B.Tech CSE Fee", "MCA Eligibility", "🧮 Fee Calculator"]
     if intent in ("admission_process", "admission_dates"):
-        return ["Documents Required", "Course Fees", "Eligibility Criteria", "Contact Helpdesk"]
+        return ["Documents Required", "🧮 Fee Calculator", "Eligibility Criteria", "Contact Helpdesk"]
     return DEFAULT_QUICK_REPLIES
 
 def generate_response(user_message: str, session_id: str, language: str = "en") -> dict:
@@ -163,11 +163,20 @@ def generate_response(user_message: str, session_id: str, language: str = "en") 
     # Contextual quick replies
     quick_replies = get_followup_suggestions(intent, course)
 
+    # Determine interactive widget for rich experience
+    lower_input = sanitized_input.lower()
+    widget = None
+    if intent in ("fees", "scholarships") or "calculator" in lower_input or "discount" in lower_input:
+        widget = "fee_calculator"
+    elif "compare" in lower_input or " vs " in lower_input or "comparison" in lower_input:
+        widget = "course_compare"
+
     return {
         "reply": answer_text,
         "intent": intent,
         "confidence": confidence,
         "course": course,
         "chat_log_id": chat_log_id,
-        "quick_replies": quick_replies
+        "quick_replies": quick_replies,
+        "widget": widget
     }

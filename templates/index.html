@@ -9,23 +9,84 @@
 </head>
 <body>
 
-  <div class="chat-app-container">
+  <!-- Fullscreen Special FX Canvas Overlays -->
+  <canvas id="matrixCanvas" class="fx-canvas matrix-canvas"></canvas>
+  <canvas id="confettiCanvas" class="fx-canvas confetti-canvas"></canvas>
+
+  <div class="chat-app-container" id="appContainer">
     <!-- Header -->
     <header class="chat-header">
       <div class="brand-section">
-        <div class="college-logo-badge">🎓</div>
+        <!-- Interactive 3D / SVG Eye-Tracking Robot Mascot -->
+        <div class="mascot-badge" id="mascotBadge" title="I am IQ-Bot! My eyes follow your cursor. Hover over me!">
+          <svg class="mascot-svg" viewBox="0 0 100 100">
+            <!-- Antenna -->
+            <line x1="50" y1="22" x2="50" y2="8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <circle class="mascot-antenna-beacon" id="antennaBeacon" cx="50" cy="8" r="5"/>
+            
+            <!-- Head -->
+            <rect x="18" y="22" width="64" height="54" rx="18" class="mascot-head"/>
+            <!-- Visor Screen -->
+            <rect x="25" y="32" width="50" height="34" rx="10" class="mascot-screen"/>
+            
+            <!-- Left Eye -->
+            <g id="eyeLeftContainer">
+              <ellipse cx="38" cy="48" rx="8" ry="8" class="mascot-eye-socket"/>
+              <circle id="pupilLeft" cx="38" cy="48" r="4.5" class="mascot-pupil"/>
+            </g>
+            
+            <!-- Right Eye -->
+            <g id="eyeRightContainer">
+              <ellipse cx="62" cy="48" rx="8" ry="8" class="mascot-eye-socket"/>
+              <circle id="pupilRight" cx="62" cy="48" r="4.5" class="mascot-pupil"/>
+            </g>
+
+            <!-- Mouth -->
+            <path id="mascotMouth" d="M 42 60 Q 50 64 58 60" class="mascot-mouth" stroke-linecap="round"/>
+            
+            <!-- Cheeks / Blushes -->
+            <circle class="mascot-blush" cx="30" cy="56" r="3"/>
+            <circle class="mascot-blush" cx="70" cy="56" r="3"/>
+          </svg>
+        </div>
+
         <div>
           <div class="brand-title">
-            CampusIQ
+            <span class="brand-gradient">CampusIQ</span>
             <span class="online-indicator">
               <span class="indicator-dot"></span> Online 24/7
             </span>
           </div>
-          <div class="college-subtext">{{ college_name }}</div>
+          <div class="college-subtext">
+            <span>{{ college_name }}</span>
+            <!-- Live Audio Waveform Visualizer -->
+            <div class="audio-wave-bars" id="audioWave" title="AI Voice Active">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="header-controls">
+        <!-- Theme Toggle (Cyberpunk Neon vs Modern) -->
+        <button id="themeToggleBtn" class="btn-header btn-theme" title="Switch Theme (Cyberpunk Neon Mode)">
+          ⚡ <span id="themeLabel">Cyberpunk</span>
+        </button>
+
+        <!-- Voice Output Toggle (TTS) -->
+        <button id="voiceToggleBtn" class="btn-header btn-voice" title="Read answers aloud using Speech Synthesis">
+          🔊 <span id="voiceLabel">Voice: OFF</span>
+        </button>
+
+        <!-- Sound Effects Toggle -->
+        <button id="sfxToggleBtn" class="btn-header btn-sfx" title="Toggle Sci-Fi Micro Sound Effects">
+          🔔 <span id="sfxLabel">SFX: ON</span>
+        </button>
+
         <!-- Language selector (FR-29) -->
         <div class="lang-select-wrapper">
           <select id="langSelect" title="Select Answer Language">
@@ -41,11 +102,16 @@
         </button>
 
         <!-- Admin Portal link -->
-        <a href="{{ url_for('admin_login_page') }}" class="btn-header" target="_blank" title="Staff Admin Dashboard">
-          🔐 Staff Admin
+        <a href="{{ url_for('admin_login_page') }}" class="btn-header btn-admin" target="_blank" title="Staff Admin Dashboard">
+          🔐 Admin
         </a>
       </div>
     </header>
+
+    <!-- Interactive Easter Egg / Feature Banner -->
+    <div class="easter-egg-banner">
+      <span>🚀 <strong>Crazy Features Active:</strong> Interactive Mascot • Voice Synthesis • 3D SFX • <button class="link-btn" onclick="triggerEasterEgg('calc')">🧮 Fee Calculator</button> • <button class="link-btn" onclick="triggerEasterEgg('compare')">⚔️ Course Compare</button> • Secret codes: <button class="code-btn" onclick="triggerEasterEgg('matrix')">/matrix</button> <button class="code-btn" onclick="triggerEasterEgg('party')">/party</button></span>
+    </div>
 
     <!-- Chat Messages -->
     <main class="chat-messages" id="chatMessages">
@@ -54,9 +120,13 @@
 
     <!-- Typing Indicator (FR-3) -->
     <div id="typingIndicator" class="typing-indicator">
-      <span class="typing-dot"></span>
-      <span class="typing-dot"></span>
-      <span class="typing-dot"></span>
+      <div class="typing-robot-mini">🤖</div>
+      <div class="dots-wrapper">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+      <span class="typing-text">CampusIQ is thinking...</span>
     </div>
 
     <!-- Quick Replies (FR-1, FR-5) -->
@@ -75,7 +145,7 @@
           type="text" 
           id="chatInput" 
           class="chat-input" 
-          placeholder="Ask anything (e.g. BCA fee, eligibility, scholarships, hostel)..." 
+          placeholder="Ask anything or try /calc, /compare, /matrix, /party..." 
           maxlength="300"
           autocomplete="off"
         >
