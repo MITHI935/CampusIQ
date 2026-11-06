@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — CampusIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .login-header {
+      text-align: center;
+    }
+    .login-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 10px;
+    }
+    .login-sub {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .form-input {
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus {
+      border-color: #2563eb;
+    }
+    .btn-login {
+      background: #2563eb;
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+    .btn-login:hover {
+      background: #1d4ed8;
+    }
+    .login-alert {
+      padding: 10px 14px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #b91c1c;
+      font-size: 0.85rem;
+    }
+    .login-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .login-footer a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .demo-creds {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="login-header">
+      <div class="college-logo-badge" style="margin: 0 auto;">🔐</div>
+      <h1 class="login-title">CampusIQ Staff Portal</h1>
+      <p class="login-sub">Secure authentication for college administration</p>
+    </div>
+
+    {% if error %}
+    <div class="login-alert">
+      ⚠️ {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('admin_login_page') }}">
+      <div class="form-group">
+        <label for="username">Staff Username</label>
+        <input type="text" id="username" name="username" class="form-input" placeholder="e.g. admin" required autofocus>
+      </div>
+
+      <div class="form-group" style="margin-top: 14px;">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn-login" style="width: 100%;">Sign In</button>
+    </form>
+
+    <div class="demo-creds">
+      <strong>Default Credentials:</strong><br>
+      Username: <code>admin</code> &bull; Password: <code>admin123</code>
+    </div>
+
+    <div class="login-footer">
+      <a href="{{ url_for('index') }}">← Back to Student Chatbot</a>
+    </div>
+  </div>
+
+</body>
+</html>

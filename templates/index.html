@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusIQ — AI College Enquiry Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+
+  <div class="chat-app-container">
+    <!-- Header -->
+    <header class="chat-header">
+      <div class="brand-section">
+        <div class="college-logo-badge">🎓</div>
+        <div>
+          <div class="brand-title">
+            CampusIQ
+            <span class="online-indicator">
+              <span class="indicator-dot"></span> Online 24/7
+            </span>
+          </div>
+          <div class="college-subtext">{{ college_name }}</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Language selector (FR-29) -->
+        <div class="lang-select-wrapper">
+          <select id="langSelect" title="Select Answer Language">
+            <option value="en" selected>English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+          </select>
+        </div>
+
+        <!-- Restart chat (FR-5) -->
+        <button id="restartBtn" class="btn-header btn-restart" title="Restart conversation and clear context">
+          🔄 Restart
+        </button>
+
+        <!-- Admin Portal link -->
+        <a href="{{ url_for('admin_login_page') }}" class="btn-header" target="_blank" title="Staff Admin Dashboard">
+          🔐 Staff Admin
+        </a>
+      </div>
+    </header>
+
+    <!-- Chat Messages -->
+    <main class="chat-messages" id="chatMessages">
+      <!-- Messages rendered dynamically -->
+    </main>
+
+    <!-- Typing Indicator (FR-3) -->
+    <div id="typingIndicator" class="typing-indicator">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>
+
+    <!-- Quick Replies (FR-1, FR-5) -->
+    <section class="quick-replies-area" id="quickReplies">
+      <!-- Quick chips rendered dynamically -->
+    </section>
+
+    <!-- Chat Input Area (FR-2, FR-12) -->
+    <footer class="chat-input-bar">
+      <button id="micBtn" class="btn-action btn-mic" title="Voice Input (Speak your question)">
+        🎙️
+      </button>
+
+      <div class="input-wrapper">
+        <input 
+          type="text" 
+          id="chatInput" 
+          class="chat-input" 
+          placeholder="Ask anything (e.g. BCA fee, eligibility, scholarships, hostel)..." 
+          maxlength="300"
+          autocomplete="off"
+        >
+        <span id="charCounter" class="char-counter">0/300</span>
+      </div>
+
+      <button id="sendBtn" class="btn-action btn-send" title="Send message">
+        ➤
+      </button>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

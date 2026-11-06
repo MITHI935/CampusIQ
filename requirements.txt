@@ -1,0 +1,6 @@
+flask>=3.0.0
+scikit-learn>=1.4.0
+rapidfuzz>=3.6.0
+nltk>=3.8.1
+pytest>=8.0.0
+Werkzeug>=3.0.0
