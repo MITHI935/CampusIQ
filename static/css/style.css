@@ -1,22 +1,19 @@
 :root {
-  --primary-color: #2563eb;
-  --primary-hover: #1d4ed8;
+  --primary-color: #1d4ed8;
+  --primary-hover: #1e40af;
   --primary-light: #eff6ff;
-  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --bg-gradient: linear-gradient(135deg, #0b192c 0%, #1e3a8a 50%, #0f172a 100%);
   --chat-bg: #ffffff;
   --surface-color: #f8fafc;
   --border-color: #e2e8f0;
   --text-main: #0f172a;
   --text-muted: #64748b;
-  --bot-msg-bg: #f1f5f9;
-  --user-msg-bg: #2563eb;
+  --bot-msg-bg: #f8fafc;
+  --user-msg-bg: #1d4ed8;
   --user-msg-color: #ffffff;
-  --success-color: #10b981;
-  --warning-color: #f59e0b;
-  --danger-color: #ef4444;
-  --neon-cyan: #00f3ff;
-  --neon-pink: #ff007f;
-  --neon-glow: 0 0 15px rgba(37, 99, 235, 0.4);
+  --success-color: #059669;
+  --warning-color: #d97706;
+  --danger-color: #dc2626;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
@@ -25,7 +22,7 @@
 }
 
 /* ===================================================
-   CYBERPUNK NEON THEME MODE
+   CYBERPUNK NEON THEME MODE (Optional Theme)
    =================================================== */
 body.theme-cyberpunk {
   --bg-gradient: radial-gradient(circle at 50% 50%, #0d111e 0%, #05070e 100%);
@@ -39,6 +36,7 @@ body.theme-cyberpunk {
   --user-msg-color: #ffffff;
   --primary-color: #00f3ff;
   --primary-hover: #00c8d4;
+  --primary-light: rgba(0, 243, 255, 0.12);
   --neon-glow: 0 0 20px rgba(0, 243, 255, 0.45), 0 0 40px rgba(255, 0, 127, 0.25);
 }
 
@@ -50,11 +48,27 @@ body.theme-cyberpunk .chat-app-container {
 body.theme-cyberpunk .chat-header {
   background: #0d121f;
   border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+  border-top-color: #00f3ff;
+}
+
+body.theme-cyberpunk .college-affiliation {
+  color: #38bdf8;
 }
 
 body.theme-cyberpunk .brand-title {
   color: #00f3ff;
   text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+}
+
+body.theme-cyberpunk .service-badge {
+  background: rgba(0, 243, 255, 0.15);
+  color: #00f3ff;
+  border-color: rgba(0, 243, 255, 0.35);
+}
+
+body.theme-cyberpunk .online-indicator {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
 }
 
 body.theme-cyberpunk .btn-header {
@@ -66,6 +80,58 @@ body.theme-cyberpunk .btn-header {
 body.theme-cyberpunk .btn-header:hover {
   background: rgba(0, 243, 255, 0.15);
   box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+}
+
+body.theme-cyberpunk .lang-select-wrapper {
+  background: #151d30;
+  border-color: rgba(0, 243, 255, 0.3);
+}
+
+body.theme-cyberpunk .lang-select-wrapper select {
+  color: #00f3ff;
+  background: #151d30;
+}
+
+body.theme-cyberpunk .admissions-context-banner {
+  background: #0b1120;
+  border-bottom-color: rgba(0, 243, 255, 0.2);
+  color: #94a3b8;
+}
+
+body.theme-cyberpunk .banner-badge {
+  background: rgba(0, 243, 255, 0.15);
+  color: #00f3ff;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+body.theme-cyberpunk .prefs-dropdown {
+  background: #0d121f;
+  border-color: rgba(0, 243, 255, 0.35);
+  box-shadow: 0 0 25px rgba(0, 243, 255, 0.25);
+  color: #e2e8f0;
+}
+
+body.theme-cyberpunk .prefs-dropdown-header {
+  border-bottom-color: rgba(0, 243, 255, 0.2);
+}
+
+body.theme-cyberpunk .prefs-section {
+  border-bottom-color: rgba(0, 243, 255, 0.15);
+}
+
+body.theme-cyberpunk .btn-pref-control,
+body.theme-cyberpunk .btn-tool-item,
+body.theme-cyberpunk .btn-extra-item {
+  background: #151d30;
+  border-color: rgba(0, 243, 255, 0.3);
+  color: #00f3ff;
+}
+
+body.theme-cyberpunk .btn-pref-control:hover,
+body.theme-cyberpunk .btn-tool-item:hover,
+body.theme-cyberpunk .btn-extra-item:hover {
+  background: rgba(0, 243, 255, 0.18);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
 }
 
 body.theme-cyberpunk .chat-input {
@@ -142,10 +208,11 @@ body {
 
 .chat-app-container {
   width: 100%;
-  max-width: 950px;
+  max-width: 960px;
   height: 94vh;
   background: var(--chat-bg);
   border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
@@ -154,47 +221,136 @@ body {
   transition: all 0.3s ease;
 }
 
-/* Header */
+/* ===================================================
+   HEADER & COLLEGE IDENTITY HIERARCHY
+   =================================================== */
 .chat-header {
   background: #ffffff;
+  border-top: 3px solid var(--primary-color);
   border-bottom: 1px solid var(--border-color);
   padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px;
-  z-index: 10;
+  z-index: 20;
   transition: background 0.3s ease;
+  position: relative;
 }
 
 .brand-section {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
+}
+
+.brand-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.college-affiliation {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #1e40af;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 440px;
+}
+
+.college-icon {
+  font-size: 0.85rem;
+}
+
+.college-name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assistant-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.service-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  padding: 2px 7px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.assistant-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.online-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--success-color);
+  background: #ecfdf5;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.indicator-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--success-color);
+  border-radius: 50%;
+  animation: pulse 1.8s infinite;
 }
 
 /* ===================================================
-   INTERACTIVE SVG ROBOT MASCOT
+   INTERACTIVE COLLEGE MASCOT / ADVISOR BADGE
    =================================================== */
 .mascot-badge {
-  width: 52px;
-  height: 52px;
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #1e3a8a, #0f172a);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   position: relative;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
   border: 1.5px solid rgba(255, 255, 255, 0.15);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
 }
 
 .mascot-badge:hover {
-  transform: scale(1.08) rotate(-2deg);
-  box-shadow: 0 6px 20px rgba(0, 243, 255, 0.5);
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
 }
 
 .mascot-svg {
@@ -219,12 +375,12 @@ body {
 
 .mascot-antenna-beacon {
   fill: #38bdf8;
-  animation: antennaPulse 1.8s infinite;
+  animation: antennaPulse 2.5s infinite;
 }
 
 @keyframes antennaPulse {
   0%, 100% { fill: #38bdf8; filter: drop-shadow(0 0 2px #38bdf8); }
-  50% { fill: #f43f5e; filter: drop-shadow(0 0 8px #f43f5e); }
+  50% { fill: #f59e0b; filter: drop-shadow(0 0 6px #f59e0b); }
 }
 
 .mascot-eye-socket {
@@ -233,7 +389,7 @@ body {
 
 .mascot-pupil {
   fill: #38bdf8;
-  filter: drop-shadow(0 0 3px #38bdf8);
+  filter: drop-shadow(0 0 2px #38bdf8);
   transition: transform 0.05s ease-out;
 }
 
@@ -264,68 +420,11 @@ body {
 
 @keyframes robotWiggle {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  25% { transform: translateY(-2px) rotate(-3deg); }
-  75% { transform: translateY(-2px) rotate(3deg); }
+  25% { transform: translateY(-2px) rotate(-2deg); }
+  75% { transform: translateY(-2px) rotate(2deg); }
 }
 
-/* Brand & Header Subtext */
-.brand-title {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #1e293b;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand-gradient {
-  background: linear-gradient(135deg, #2563eb, #8b5cf6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-body.theme-cyberpunk .brand-gradient {
-  background: linear-gradient(135deg, #00f3ff, #ff007f);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.online-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--success-color);
-  background: #ecfdf5;
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-}
-
-body.theme-cyberpunk .online-indicator {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.4);
-}
-
-.indicator-dot {
-  width: 7px;
-  height: 7px;
-  background-color: var(--success-color);
-  border-radius: 50%;
-  animation: pulse 1.8s infinite;
-}
-
-.college-subtext {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ===================================================
-   LIVE AUDIO WAVEFORM EQUALIZER BARS
-   =================================================== */
+/* Live Audio Waveform */
 .audio-wave-bars {
   display: inline-flex;
   align-items: flex-end;
@@ -363,7 +462,9 @@ body.theme-cyberpunk .audio-wave-bars .bar {
   100% { height: 14px; }
 }
 
-/* Header Controls */
+/* ===================================================
+   HEADER CONTROLS & COMPACT PREFERENCES MENU
+   =================================================== */
 .header-controls {
   display: flex;
   align-items: center;
@@ -372,7 +473,7 @@ body.theme-cyberpunk .audio-wave-bars .bar {
 }
 
 .btn-header {
-  padding: 6px 12px;
+  padding: 6px 11px;
   font-size: 0.78rem;
   font-weight: 600;
   border-radius: 8px;
@@ -393,91 +494,259 @@ body.theme-cyberpunk .audio-wave-bars .bar {
   transform: translateY(-1px);
 }
 
-.btn-theme {
-  border-color: #f59e0b;
-  color: #b45309;
-}
-
-body.theme-cyberpunk .btn-theme {
-  border-color: #00f3ff;
-  color: #00f3ff;
-  background: rgba(0, 243, 255, 0.1);
-  box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
-}
-
 .btn-voice.active {
   background: #dbeafe;
   border-color: #3b82f6;
   color: #1d4ed8;
 }
 
-body.theme-cyberpunk .btn-voice.active {
-  background: rgba(0, 243, 255, 0.2);
-  border-color: #00f3ff;
-  color: #00f3ff;
-}
-
-.lang-select-wrapper select {
-  padding: 6px 10px;
-  font-size: 0.78rem;
-  font-weight: 500;
+.lang-select-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--surface-color);
+  color: var(--text-main);
+}
+
+.lang-icon {
+  font-size: 0.82rem;
+}
+
+.lang-select-wrapper select {
+  padding: 6px 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
   color: var(--text-main);
   outline: none;
   cursor: pointer;
 }
 
-body.theme-cyberpunk .lang-select-wrapper select {
-  background: #111827;
-  color: #00f3ff;
-  border-color: rgba(0, 243, 255, 0.3);
+/* Preferences Menu Dropdown */
+.prefs-menu-wrapper {
+  position: relative;
 }
 
-/* ===================================================
-   EASTER EGG PRO-TIP BANNER
-   =================================================== */
-.easter-egg-banner {
-  background: linear-gradient(90deg, #1e293b, #0f172a);
-  color: #94a3b8;
-  font-size: 0.72rem;
-  padding: 6px 16px;
+.btn-prefs {
+  border-color: #cbd5e1;
+}
+
+.prefs-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 310px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 100;
+  animation: dropdownFade 0.2s ease-out;
+}
+
+.prefs-dropdown[hidden] {
+  display: none !important;
+}
+
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.prefs-dropdown-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  overflow-x: auto;
-  white-space: nowrap;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
 }
 
-body.theme-cyberpunk .easter-egg-banner {
-  background: #080d1a;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.2);
-  color: #64748b;
+.prefs-dropdown-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-main);
 }
 
-.link-btn, .code-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-  color: #e2e8f0;
-  padding: 2px 6px;
-  font-size: 0.72rem;
+.btn-close-prefs {
+  background: none;
+  border: none;
+  font-size: 0.84rem;
+  color: var(--text-muted);
   cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.btn-close-prefs:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
+}
+
+.prefs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.prefs-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.prefs-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+.prefs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prefs-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prefs-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.prefs-desc {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.btn-pref-control {
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-main);
+  cursor: pointer;
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
-.code-btn {
-  font-family: monospace;
-  color: #38bdf8;
+.btn-pref-control:hover {
+  background: #e2e8f0;
 }
 
-.link-btn:hover, .code-btn:hover {
-  background: rgba(56, 189, 248, 0.25);
-  color: #ffffff;
-  border-color: #38bdf8;
+.prefs-tools-list,
+.prefs-extras-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-tool-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #1e3a8a;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.btn-tool-item:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  transform: translateX(2px);
+}
+
+.btn-extra-item {
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-color);
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.btn-extra-item:hover {
+  background: #e2e8f0;
+}
+
+.prefs-hint {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.prefs-hint code {
+  background: #e2e8f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: monospace;
+  color: #0f172a;
+}
+
+body.theme-cyberpunk .prefs-hint code {
+  background: #1e293b;
+  color: #00f3ff;
+}
+
+/* ===================================================
+   ADMISSIONS CONTEXT BANNER
+   =================================================== */
+.admissions-context-banner {
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-color);
+  padding: 7px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.banner-badge {
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.banner-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ===================================================
@@ -516,13 +785,13 @@ body.theme-cyberpunk .easter-egg-banner {
 }
 
 .avatar {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 19px;
+  font-size: 18px;
   flex-shrink: 0;
   box-shadow: var(--shadow-sm);
 }
@@ -539,7 +808,7 @@ body.theme-cyberpunk .user-avatar {
 }
 
 .bot-avatar {
-  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
   color: #ffffff;
 }
 
@@ -556,7 +825,7 @@ body.theme-cyberpunk .bot-avatar {
 
 .message-bubble {
   padding: 12px 16px;
-  border-radius: 18px;
+  border-radius: 16px;
   font-size: 0.92rem;
   line-height: 1.5;
   word-break: break-word;
@@ -639,7 +908,7 @@ body.theme-cyberpunk .intent-badge {
 }
 
 /* ===================================================
-   IN-CHAT INTERACTIVE WIDGETS
+   IN-CHAT INTERACTIVE ADMISSIONS WIDGETS
    =================================================== */
 .chat-widget-card {
   margin-top: 10px;
@@ -722,7 +991,7 @@ body.theme-cyberpunk .widget-select {
 
 .widget-range {
   flex: 1;
-  accent-color: #2563eb;
+  accent-color: var(--primary-color);
   cursor: pointer;
 }
 
@@ -785,7 +1054,7 @@ body.theme-cyberpunk .result-discount-badge {
 .final-amount {
   font-size: 1.4rem;
   font-weight: 900;
-  color: #2563eb;
+  color: var(--primary-color);
 }
 
 body.theme-cyberpunk .final-amount {
@@ -803,7 +1072,7 @@ body.theme-cyberpunk .final-amount {
   color: #fff;
   border: none;
   border-radius: 8px;
-  padding: 8px 14px;
+  padding: 9px 14px;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -819,7 +1088,7 @@ body.theme-cyberpunk .final-amount {
   transform: translateY(-1px);
 }
 
-/* Battle Card Comparison Widget */
+/* Degree Program Comparison Widget */
 .battle-comparison-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -868,7 +1137,7 @@ body.theme-cyberpunk .metric-bar-bg {
 
 .metric-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6);
   border-radius: 3px;
   transition: width 0.6s ease;
 }
@@ -877,7 +1146,9 @@ body.theme-cyberpunk .metric-bar-fill {
   background: linear-gradient(90deg, #00f3ff, #ff007f);
 }
 
-/* Quick Replies Area */
+/* ===================================================
+   SUGGESTED ENQUIRY TOPICS (QUICK REPLIES)
+   =================================================== */
 .quick-replies-area {
   padding: 8px 20px;
   display: flex;
@@ -885,6 +1156,7 @@ body.theme-cyberpunk .metric-bar-fill {
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .quick-replies-area::-webkit-scrollbar {
@@ -897,7 +1169,7 @@ body.theme-cyberpunk .metric-bar-fill {
   padding: 7px 14px;
   border-radius: var(--radius-full);
   font-size: 0.8rem;
-  color: #334155;
+  color: #1e293b;
   cursor: pointer;
   transition: all 0.2s ease;
   flex-shrink: 0;
@@ -911,7 +1183,9 @@ body.theme-cyberpunk .metric-bar-fill {
   transform: translateY(-1px);
 }
 
-/* Input Bar */
+/* ===================================================
+   CHAT COMPOSER BAR
+   =================================================== */
 .chat-input-bar {
   padding: 12px 20px;
   background: #ffffff;
@@ -948,7 +1222,7 @@ body.theme-cyberpunk .chat-input-bar {
 .chat-input:focus {
   background: #ffffff;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .char-counter {
@@ -990,14 +1264,14 @@ body.theme-cyberpunk .btn-mic {
 
 .btn-mic.listening {
   background: #fee2e2;
-  color: #ef4444;
+  color: #dc2626;
   animation: pulse 1.2s infinite;
 }
 
 .btn-send {
   background: var(--primary-color);
   color: #ffffff;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
 }
 
 body.theme-cyberpunk .btn-send {
@@ -1049,7 +1323,7 @@ body.theme-cyberpunk .typing-indicator {
 .typing-dot {
   width: 6px;
   height: 6px;
-  background-color: #3b82f6;
+  background-color: var(--primary-color);
   border-radius: 50%;
   animation: bounce 1.4s infinite ease-in-out;
 }
@@ -1078,24 +1352,87 @@ body.theme-cyberpunk .typing-dot {
   100% { transform: scale(0.95); opacity: 0.8; }
 }
 
+/* ===================================================
+   RESPONSIVE DESIGN (DESKTOP & MOBILE VIEWPORTS)
+   =================================================== */
 @media (max-width: 680px) {
   body {
     padding: 0;
   }
+
   .chat-app-container {
     height: 100vh;
     border-radius: 0;
+    border: none;
   }
+
   .chat-header {
-    padding: 8px 12px;
+    padding: 10px 12px;
+    gap: 8px;
   }
+
+  .mascot-badge {
+    width: 40px;
+    height: 40px;
+  }
+
   .brand-title {
-    font-size: 1rem;
+    font-size: 1.02rem;
   }
+
+  .college-affiliation {
+    max-width: 220px;
+    font-size: 0.7rem;
+  }
+
+  .service-badge {
+    display: none;
+  }
+
+  .header-controls {
+    gap: 5px;
+  }
+
+  .btn-header {
+    padding: 5px 8px;
+    font-size: 0.74rem;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .prefs-dropdown {
+    right: 0;
+    left: auto;
+    width: min(300px, calc(100vw - 20px));
+  }
+
+  .admissions-context-banner {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+
   .message-row {
     max-width: 92%;
   }
+
   .battle-comparison-grid {
     grid-template-columns: 1fr;
+  }
+
+  .chat-input-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .quick-replies-area {
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .status-label {
+    display: none;
   }
 }

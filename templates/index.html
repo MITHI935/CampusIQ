@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusIQ — AI College Enquiry Assistant</title>
+  <title>CampusIQ — Official College Admissions & Enquiry Assistant</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 </head>
 <body>
 
-  <!-- Fullscreen Special FX Canvas Overlays -->
+  <!-- Fullscreen Special FX Canvas Overlays (On-demand via Preferences or chat commands) -->
   <canvas id="matrixCanvas" class="fx-canvas matrix-canvas"></canvas>
   <canvas id="confettiCanvas" class="fx-canvas confetti-canvas"></canvas>
 
@@ -17,14 +17,14 @@
     <!-- Header -->
     <header class="chat-header">
       <div class="brand-section">
-        <!-- Interactive 3D / SVG Eye-Tracking Robot Mascot -->
-        <div class="mascot-badge" id="mascotBadge" title="I am IQ-Bot! My eyes follow your cursor. Hover over me!">
+        <!-- Interactive College Advisor Mascot Badge -->
+        <div class="mascot-badge" id="mascotBadge" title="CampusIQ Admissions Advisor" role="button" aria-label="CampusIQ Assistant Avatar">
           <svg class="mascot-svg" viewBox="0 0 100 100">
-            <!-- Antenna -->
+            <!-- Antenna / Academic Crest Beacon -->
             <line x1="50" y1="22" x2="50" y2="8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
             <circle class="mascot-antenna-beacon" id="antennaBeacon" cx="50" cy="8" r="5"/>
             
-            <!-- Head -->
+            <!-- Head / Cap Structure -->
             <rect x="18" y="22" width="64" height="54" rx="18" class="mascot-head"/>
             <!-- Visor Screen -->
             <rect x="25" y="32" width="50" height="34" rx="10" class="mascot-screen"/>
@@ -50,17 +50,21 @@
           </svg>
         </div>
 
-        <div>
-          <div class="brand-title">
-            <span class="brand-gradient">CampusIQ</span>
-            <span class="online-indicator">
-              <span class="indicator-dot"></span> Online 24/7
-            </span>
+        <div class="brand-identity">
+          <div class="college-affiliation" title="{{ college_name }}">
+            <span class="college-icon">🏛️</span>
+            <span class="college-name-text">{{ college_name }}</span>
           </div>
-          <div class="college-subtext">
-            <span>{{ college_name }}</span>
+          <div class="assistant-identity">
+            <h1 class="brand-title">CampusIQ <span class="service-badge">Admissions Desk</span></h1>
+          </div>
+          <div class="assistant-status">
+            <span class="online-indicator">
+              <span class="indicator-dot"></span>
+              <span class="status-label">Online 24/7 • Admissions Enquiry</span>
+            </span>
             <!-- Live Audio Waveform Visualizer -->
-            <div class="audio-wave-bars" id="audioWave" title="AI Voice Active">
+            <div class="audio-wave-bars" id="audioWave" title="Voice audio active">
               <span class="bar"></span>
               <span class="bar"></span>
               <span class="bar"></span>
@@ -72,71 +76,132 @@
       </div>
 
       <div class="header-controls">
-        <!-- Theme Toggle (Cyberpunk Neon vs Modern) -->
-        <button id="themeToggleBtn" class="btn-header btn-theme" title="Switch Theme (Cyberpunk Neon Mode)">
-          ⚡ <span id="themeLabel">Cyberpunk</span>
-        </button>
-
-        <!-- Voice Output Toggle (TTS) -->
-        <button id="voiceToggleBtn" class="btn-header btn-voice" title="Read answers aloud using Speech Synthesis">
-          🔊 <span id="voiceLabel">Voice: OFF</span>
-        </button>
-
-        <!-- Sound Effects Toggle -->
-        <button id="sfxToggleBtn" class="btn-header btn-sfx" title="Toggle Sci-Fi Micro Sound Effects">
-          🔔 <span id="sfxLabel">SFX: ON</span>
-        </button>
-
         <!-- Language selector (FR-29) -->
-        <div class="lang-select-wrapper">
-          <select id="langSelect" title="Select Answer Language">
+        <div class="lang-select-wrapper" title="Select Answer Language">
+          <span class="lang-icon" aria-hidden="true">🌐</span>
+          <select id="langSelect" aria-label="Select Answer Language">
             <option value="en" selected>English</option>
             <option value="hi">हिंदी (Hindi)</option>
             <option value="as">অসমীয়া (Assamese)</option>
           </select>
         </div>
 
-        <!-- Restart chat (FR-5) -->
-        <button id="restartBtn" class="btn-header btn-restart" title="Restart conversation and clear context">
-          🔄 Restart
+        <!-- Voice Output Toggle (TTS Accessibility) -->
+        <button id="voiceToggleBtn" class="btn-header btn-voice" title="Read answers aloud using Speech Synthesis" aria-label="Toggle voice output">
+          🔊 <span id="voiceLabel">Voice: OFF</span>
         </button>
 
+        <!-- Restart conversation (FR-5) -->
+        <button id="restartBtn" class="btn-header btn-restart" title="Start a fresh enquiry conversation" aria-label="Restart chat session">
+          🔄 <span class="btn-text">Restart</span>
+        </button>
+
+        <!-- Compact Preferences Menu (Theme, Sound, Extra Tools) -->
+        <div class="prefs-menu-wrapper" id="prefsWrapper">
+          <button id="prefsToggleBtn" class="btn-header btn-prefs" aria-expanded="false" aria-haspopup="true" title="Preferences and options" aria-label="Preferences and tools">
+            ⚙️ <span class="btn-text">Options</span>
+          </button>
+
+          <div id="prefsDropdown" class="prefs-dropdown" role="menu" aria-label="Preferences and tools" hidden>
+            <div class="prefs-dropdown-header">
+              <span class="prefs-dropdown-title">Preferences & Tools</span>
+              <button id="closePrefsBtn" class="btn-close-prefs" aria-label="Close preferences">✕</button>
+            </div>
+
+            <!-- Display & Sound -->
+            <div class="prefs-section">
+              <div class="prefs-section-label">Display & Audio</div>
+              <div class="prefs-row">
+                <div class="prefs-info">
+                  <span class="prefs-name">Theme</span>
+                  <span class="prefs-desc">Switch between Academic and Cyberpunk</span>
+                </div>
+                <button id="themeToggleBtn" class="btn-pref-control btn-theme" title="Switch Theme mode">
+                  ⚡ <span id="themeLabel">Cyberpunk</span>
+                </button>
+              </div>
+
+              <div class="prefs-row">
+                <div class="prefs-info">
+                  <span class="prefs-name">Sound Effects</span>
+                  <span class="prefs-desc">Subtle audio cues on message events</span>
+                </div>
+                <button id="sfxToggleBtn" class="btn-pref-control btn-sfx" title="Toggle audio feedback">
+                  🔔 <span id="sfxLabel">SFX: ON</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Admissions Tools -->
+            <div class="prefs-section">
+              <div class="prefs-section-label">Admissions Tools</div>
+              <div class="prefs-tools-list">
+                <button type="button" class="btn-tool-item" onclick="triggerEasterEgg('calc'); closePrefsMenu();">
+                  <span class="tool-icon">🧮</span>
+                  <span class="tool-text">Scholarship & Fee Calculator</span>
+                </button>
+                <button type="button" class="btn-tool-item" onclick="triggerEasterEgg('compare'); closePrefsMenu();">
+                  <span class="tool-icon">⚖️</span>
+                  <span class="tool-text">Degree Program Comparison</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Playful Effects & Shortcut Commands -->
+            <div class="prefs-section">
+              <div class="prefs-section-label">Extras & Effects</div>
+              <div class="prefs-extras-list">
+                <button type="button" class="btn-extra-item" onclick="triggerEasterEgg('party'); closePrefsMenu();" title="Celebration confetti">
+                  🎉 Confetti
+                </button>
+                <button type="button" class="btn-extra-item" onclick="triggerEasterEgg('matrix'); closePrefsMenu();" title="Terminal code rain">
+                  💻 Matrix Rain
+                </button>
+              </div>
+              <p class="prefs-hint">Chat commands available: <code>/calc</code>, <code>/compare</code>, <code>/party</code>, <code>/matrix</code>, <code>/help</code></p>
+            </div>
+          </div>
+        </div>
+
         <!-- Admin Portal link -->
-        <a href="{{ url_for('admin_login_page') }}" class="btn-header btn-admin" target="_blank" title="Staff Admin Dashboard">
-          🔐 Admin
+        <a href="{{ url_for('admin_login_page') }}" class="btn-header btn-admin" target="_blank" title="Staff Administrative Login" aria-label="Staff login">
+          🔐 <span class="btn-text">Admin</span>
         </a>
       </div>
     </header>
 
-    <!-- Interactive Easter Egg / Feature Banner -->
-    <div class="easter-egg-banner">
-      <span>🚀 <strong>Crazy Features Active:</strong> Interactive Mascot • Voice Synthesis • 3D SFX • <button class="link-btn" onclick="triggerEasterEgg('calc')">🧮 Fee Calculator</button> • <button class="link-btn" onclick="triggerEasterEgg('compare')">⚔️ Course Compare</button> • Secret codes: <button class="code-btn" onclick="triggerEasterEgg('matrix')">/matrix</button> <button class="code-btn" onclick="triggerEasterEgg('party')">/party</button></span>
+    <!-- Student-focused Admissions Context Banner -->
+    <div class="admissions-context-banner" id="admissionsContextBanner">
+      <div class="banner-badge">Official Admissions Desk</div>
+      <div class="banner-text">
+        Get instant official guidance on degrees, eligibility, fee structures, application deadlines, and scholarships.
+      </div>
     </div>
 
     <!-- Chat Messages -->
-    <main class="chat-messages" id="chatMessages">
+    <main class="chat-messages" id="chatMessages" role="log" aria-live="polite">
       <!-- Messages rendered dynamically -->
     </main>
 
     <!-- Typing Indicator (FR-3) -->
-    <div id="typingIndicator" class="typing-indicator">
-      <div class="typing-robot-mini">🤖</div>
+    <div id="typingIndicator" class="typing-indicator" aria-hidden="true">
+      <div class="typing-robot-mini">🎓</div>
       <div class="dots-wrapper">
         <span class="typing-dot"></span>
         <span class="typing-dot"></span>
         <span class="typing-dot"></span>
       </div>
-      <span class="typing-text">CampusIQ is thinking...</span>
+      <span class="typing-text">CampusIQ Admissions Assistant is drafting a reply...</span>
     </div>
 
-    <!-- Quick Replies (FR-1, FR-5) -->
-    <section class="quick-replies-area" id="quickReplies">
+    <!-- Suggested Questions / Quick Replies (FR-1, FR-5) -->
+    <section class="quick-replies-area" id="quickReplies" aria-label="Suggested enquiry topics">
       <!-- Quick chips rendered dynamically -->
     </section>
 
     <!-- Chat Input Area (FR-2, FR-12) -->
     <footer class="chat-input-bar">
-      <button id="micBtn" class="btn-action btn-mic" title="Voice Input (Speak your question)">
+      <button id="micBtn" class="btn-action btn-mic" title="Voice Input (Speak your question)" aria-label="Voice input">
         🎙️
       </button>
 
@@ -145,14 +210,15 @@
           type="text" 
           id="chatInput" 
           class="chat-input" 
-          placeholder="Ask anything or try /calc, /compare, /matrix, /party..." 
+          placeholder="Ask a question about admissions, fees, courses, or deadlines..." 
           maxlength="300"
           autocomplete="off"
+          aria-label="Enquiry input"
         >
         <span id="charCounter" class="char-counter">0/300</span>
       </div>
 
-      <button id="sendBtn" class="btn-action btn-send" title="Send message">
+      <button id="sendBtn" class="btn-action btn-send" title="Send message" aria-label="Send message">
         ➤
       </button>
     </footer>

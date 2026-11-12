@@ -10,7 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const restartBtn = document.getElementById("restartBtn");
   const langSelect = document.getElementById("langSelect");
   
-  // Crazy Feature Elements
+  // Header & Preferences Elements
+  const prefsWrapper = document.getElementById("prefsWrapper");
+  const prefsToggleBtn = document.getElementById("prefsToggleBtn");
+  const prefsDropdown = document.getElementById("prefsDropdown");
+  const closePrefsBtn = document.getElementById("closePrefsBtn");
   const themeToggleBtn = document.getElementById("themeToggleBtn");
   const themeLabel = document.getElementById("themeLabel");
   const voiceToggleBtn = document.getElementById("voiceToggleBtn");
@@ -30,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let sfxEnabled = localStorage.getItem("campusiq_sfx") !== "false";
   let isCyberpunk = localStorage.getItem("campusiq_theme") === "cyberpunk";
 
-  // Course Database for Widgets
+  // Course Database for Admissions Widgets
   const COURSE_DATA = {
     "B.Tech CSE": { fee: 120000, duration: "4 Years", avgPackage: "7.5 LPA", minPct: 60, demand: 95 },
     "B.Tech ECE": { fee: 110000, duration: "4 Years", avgPackage: "6.8 LPA", minPct: 60, demand: 85 },
@@ -42,62 +46,115 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ==========================================================
-  // 1. THEME & INITIAL SETTINGS
+  // 1. PREFERENCES MENU & THEME HANDLING
   // ==========================================================
+  function togglePrefsMenu(forceState) {
+    if (!prefsDropdown) return;
+    const isHidden = prefsDropdown.hasAttribute("hidden");
+    const willOpen = forceState !== undefined ? forceState : isHidden;
+    if (willOpen) {
+      prefsDropdown.removeAttribute("hidden");
+      if (prefsToggleBtn) prefsToggleBtn.setAttribute("aria-expanded", "true");
+    } else {
+      prefsDropdown.setAttribute("hidden", "");
+      if (prefsToggleBtn) prefsToggleBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  window.closePrefsMenu = function() {
+    togglePrefsMenu(false);
+  };
+
+  if (prefsToggleBtn) {
+    prefsToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePrefsMenu();
+    });
+  }
+
+  if (closePrefsBtn) {
+    closePrefsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePrefsMenu(false);
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (prefsWrapper && !prefsWrapper.contains(e.target)) {
+      togglePrefsMenu(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      togglePrefsMenu(false);
+    }
+  });
+
   function applyTheme(cyber) {
     isCyberpunk = cyber;
     if (cyber) {
       document.body.classList.add("theme-cyberpunk");
-      themeLabel.textContent = "Modern Mode";
+      if (themeLabel) themeLabel.textContent = "Academic";
     } else {
       document.body.classList.remove("theme-cyberpunk");
-      themeLabel.textContent = "Cyberpunk";
+      if (themeLabel) themeLabel.textContent = "Cyberpunk";
     }
     localStorage.setItem("campusiq_theme", cyber ? "cyberpunk" : "modern");
   }
   applyTheme(isCyberpunk);
 
-  themeToggleBtn.addEventListener("click", () => {
-    applyTheme(!isCyberpunk);
-    playSfx("toggle");
-  });
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(!isCyberpunk);
+      playSfx("toggle");
+    });
+  }
 
-  // Voice Toggle
+  // Voice Toggle (TTS Accessibility)
   function updateVoiceUI() {
-    voiceLabel.textContent = voiceEnabled ? "Voice: ON" : "Voice: OFF";
-    voiceToggleBtn.classList.toggle("active", voiceEnabled);
+    if (voiceLabel) voiceLabel.textContent = voiceEnabled ? "Voice: ON" : "Voice: OFF";
+    if (voiceToggleBtn) voiceToggleBtn.classList.toggle("active", voiceEnabled);
     localStorage.setItem("campusiq_voice", voiceEnabled);
   }
   updateVoiceUI();
-  voiceToggleBtn.addEventListener("click", () => {
-    voiceEnabled = !voiceEnabled;
-    updateVoiceUI();
-    playSfx("toggle");
-    if (!voiceEnabled && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-      setAudioWave(false);
-    }
-  });
+
+  if (voiceToggleBtn) {
+    voiceToggleBtn.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      updateVoiceUI();
+      playSfx("toggle");
+      if (!voiceEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        setAudioWave(false);
+      }
+    });
+  }
 
   // SFX Toggle
   function updateSfxUI() {
-    sfxLabel.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+    if (sfxLabel) sfxLabel.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
     localStorage.setItem("campusiq_sfx", sfxEnabled);
   }
   updateSfxUI();
-  sfxToggleBtn.addEventListener("click", () => {
-    sfxEnabled = !sfxEnabled;
-    updateSfxUI();
-    if (sfxEnabled) playSfx("toggle");
-  });
 
-  // Language selection
-  langSelect.addEventListener("change", (e) => {
-    currentLanguage = e.target.value;
-  });
+  if (sfxToggleBtn) {
+    sfxToggleBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      updateSfxUI();
+      if (sfxEnabled) playSfx("toggle");
+    });
+  }
+
+  // Language selection (FR-29)
+  if (langSelect) {
+    langSelect.addEventListener("change", (e) => {
+      currentLanguage = e.target.value;
+    });
+  }
 
   // ==========================================================
-  // 2. WEB AUDIO API SCI-FI SOUND EFFECTS (No external mp3)
+  // 2. WEB AUDIO API SOUND EFFECTS
   // ==========================================================
   let audioCtx = null;
   function getAudioContext() {
@@ -124,25 +181,22 @@ document.addEventListener("DOMContentLoaded", () => {
       gain.connect(ctx.destination);
 
       if (type === "send") {
-        // High-tech laser chirping upward
         osc.type = "sine";
         osc.frequency.setValueAtTime(600, now);
-        osc.frequency.exponentialRampToValueAtTime(1400, now + 0.12);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
         osc.start(now);
-        osc.stop(now + 0.12);
+        osc.stop(now + 0.1);
       } else if (type === "receive") {
-        // Futuristic double-chime
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(523.25, now); // C5
-        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
-        gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
         osc.start(now);
-        osc.stop(now + 0.28);
+        osc.stop(now + 0.25);
       } else if (type === "celebrate") {
-        // Joyful ascending arpeggio (C - E - G - C)
         const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((freq, i) => {
           const o = ctx.createOscillator();
@@ -150,20 +204,19 @@ document.addEventListener("DOMContentLoaded", () => {
           o.connect(g);
           g.connect(ctx.destination);
           o.type = "sine";
-          o.frequency.setValueAtTime(freq, now + i * 0.08);
-          g.gain.setValueAtTime(0.12, now + i * 0.08);
-          g.gain.exponentialRampToValueAtTime(0.001, now + (i + 1) * 0.15);
-          o.start(now + i * 0.08);
-          o.stop(now + (i + 1) * 0.15);
+          o.frequency.setValueAtTime(freq, now + i * 0.07);
+          g.gain.setValueAtTime(0.08, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + (i + 1) * 0.14);
+          o.start(now + i * 0.07);
+          o.stop(now + (i + 1) * 0.14);
         });
       } else if (type === "toggle") {
-        // Snappy click
         osc.type = "sine";
-        osc.frequency.setValueAtTime(900, now);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.frequency.setValueAtTime(800, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
         osc.start(now);
-        osc.stop(now + 0.05);
+        osc.stop(now + 0.04);
       }
     } catch (e) {
       console.warn("Audio SFX notice:", e);
@@ -183,7 +236,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!voiceEnabled || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
 
-    // Strip markdown, HTML, emojis, contact symbols
     const cleanText = text
       .replace(/<[^>]*>/g, "")
       .replace(/[🎓👤🎙️➤👍👎📞✉️🏢🕒•*#]/g, "")
@@ -221,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 4. INTERACTIVE 3D/SVG ROBOT MASCOT & EYE TRACKING
+  // 4. INTERACTIVE COLLEGE MASCOT / ADVISOR AVATAR
   // ==========================================================
   function setMascotState(state) {
     if (!mascotBadge) return;
@@ -234,16 +286,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Mouse tracking eyes
   window.addEventListener("mousemove", (e) => {
     if (!pupilLeft || !pupilRight || !mascotBadge) return;
     const rect = mascotBadge.getBoundingClientRect();
     const eyeLeftCenter = { x: rect.left + rect.width * 0.38, y: rect.top + rect.height * 0.48 };
     const eyeRightCenter = { x: rect.left + rect.width * 0.62, y: rect.top + rect.height * 0.48 };
 
-    const maxShift = 3.5; // Max pupil travel distance within socket
+    const maxShift = 3.5;
 
-    // Angle to cursor
     const angleL = Math.atan2(e.clientY - eyeLeftCenter.y, e.clientX - eyeLeftCenter.x);
     const angleR = Math.atan2(e.clientY - eyeRightCenter.y, e.clientX - eyeRightCenter.x);
 
@@ -258,15 +308,16 @@ document.addEventListener("DOMContentLoaded", () => {
     pupilRight.setAttribute("cy", 48 + shiftRy);
   });
 
-  // Mascot Click reaction
-  mascotBadge.addEventListener("click", () => {
-    setMascotState("happy");
-    playSfx("celebrate");
-    launchConfetti();
-  });
+  if (mascotBadge) {
+    mascotBadge.addEventListener("click", () => {
+      setMascotState("happy");
+      playSfx("celebrate");
+      launchConfetti();
+    });
+  }
 
   // ==========================================================
-  // 5. IN-CHAT INTERACTIVE WIDGETS
+  // 5. IN-CHAT ADMISSIONS WIDGETS
   // ==========================================================
 
   // A. Scholarship & Fee Calculator Widget
@@ -285,8 +336,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     card.innerHTML = `
       <div class="widget-header">
-        <span class="widget-title">🧮 Instant Scholarship & Fee Calculator</span>
-        <span class="widget-label">Live Estimator</span>
+        <span class="widget-title">🧮 Tuition & Merit Scholarship Estimator</span>
+        <span class="widget-label">Official Estimator</span>
       </div>
       <div class="widget-row">
         <label class="widget-label">Select Degree Program:</label>
@@ -296,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <div class="widget-row">
         <div style="display: flex; justify-content: space-between;">
-          <label class="widget-label">Your 12th / Grad Percentage:</label>
+          <label class="widget-label">Your Qualifying Examination Percentage:</label>
           <span class="widget-slider-val slider-percent-display">85%</span>
         </div>
         <div class="widget-slider-wrapper">
@@ -314,7 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
       <button class="btn-widget-action btn-apply-calc">
-        🚀 Apply for this Scholarship
+        📋 Inquire About This Scholarship
       </button>
     `;
 
@@ -333,11 +384,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const baseFee = COURSE_DATA[course].fee;
       let discountPct = 0;
-      let discountLabel = "No Scholarship (Standard Tuition)";
+      let discountLabel = "Standard Tuition (No Scholarship)";
 
       if (pct >= 90) {
         discountPct = 50;
-        discountLabel = "🎉 50% High-Achiever Scholarship!";
+        discountLabel = "🎉 50% High-Achiever Merit Scholarship";
       } else if (pct >= 80) {
         discountPct = 25;
         discountLabel = "⭐ 25% Merit Scholarship";
@@ -371,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return card;
   }
 
-  // B. Interactive Course Comparison Battle Card
+  // B. Degree Program Comparison Widget
   function createCourseCompareWidget(c1 = "B.Tech CSE", c2 = "BCA") {
     const card = document.createElement("div");
     card.className = "chat-widget-card course-compare-widget";
@@ -381,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     card.innerHTML = `
       <div class="widget-header">
-        <span class="widget-title">⚔️ Course Battle Comparison</span>
+        <span class="widget-title">⚖️ Degree Program Comparison</span>
         <span class="widget-label">Side-by-Side</span>
       </div>
       <div class="battle-comparison-grid">
@@ -389,9 +440,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="battle-course-name">${c1}</div>
           <div class="battle-metric"><span>Duration:</span> <strong>${d1.duration}</strong></div>
           <div class="battle-metric"><span>Annual Fee:</span> <strong>₹${d1.fee.toLocaleString()}</strong></div>
-          <div class="battle-metric"><span>Avg Package:</span> <strong>${d1.avgPackage}</strong></div>
+          <div class="battle-metric"><span>Avg Placement:</span> <strong>${d1.avgPackage}</strong></div>
           <div>
-            <div class="battle-metric"><span>Market Demand:</span> <strong>${d1.demand}%</strong></div>
+            <div class="battle-metric"><span>Industry Demand:</span> <strong>${d1.demand}%</strong></div>
             <div class="metric-bar-bg"><div class="metric-bar-fill" style="width: ${d1.demand}%"></div></div>
           </div>
         </div>
@@ -399,9 +450,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="battle-course-name">${c2}</div>
           <div class="battle-metric"><span>Duration:</span> <strong>${d2.duration}</strong></div>
           <div class="battle-metric"><span>Annual Fee:</span> <strong>₹${d2.fee.toLocaleString()}</strong></div>
-          <div class="battle-metric"><span>Avg Package:</span> <strong>${d2.avgPackage}</strong></div>
+          <div class="battle-metric"><span>Avg Placement:</span> <strong>${d2.avgPackage}</strong></div>
           <div>
-            <div class="battle-metric"><span>Market Demand:</span> <strong>${d2.demand}%</strong></div>
+            <div class="battle-metric"><span>Industry Demand:</span> <strong>${d2.demand}%</strong></div>
             <div class="metric-bar-bg"><div class="metric-bar-fill" style="width: ${d2.demand}%"></div></div>
           </div>
         </div>
@@ -420,7 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ==========================================================
-  // 6. SPECIAL FX: CANVAS CONFETTI & MATRIX RAIN
+  // 6. SPECIAL FX: CANVAS CONFETTI & MATRIX RAIN (ON-DEMAND)
   // ==========================================================
   function launchConfetti() {
     if (!confettiCanvas) return;
@@ -429,7 +480,7 @@ document.addEventListener("DOMContentLoaded", () => {
     confettiCanvas.height = window.innerHeight;
 
     const particles = [];
-    const colors = ["#2563eb", "#38bdf8", "#ec4899", "#10b981", "#f59e0b", "#8b5cf6"];
+    const colors = ["#1d4ed8", "#38bdf8", "#059669", "#d97706", "#7c3aed"];
 
     for (let i = 0; i < 90; i++) {
       particles.push({
@@ -451,8 +502,8 @@ document.addEventListener("DOMContentLoaded", () => {
       particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.35; // Gravity
-        p.vx *= 0.98; // Drag
+        p.vy += 0.35;
+        p.vx *= 0.98;
         p.rotation += p.vr;
         p.opacity -= 0.012;
 
@@ -516,9 +567,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  matrixCanvas.addEventListener("click", () => toggleMatrix(false));
+  if (matrixCanvas) {
+    matrixCanvas.addEventListener("click", () => toggleMatrix(false));
+  }
+
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && matrixCanvas.classList.contains("active")) {
+    if (e.key === "Escape" && matrixCanvas && matrixCanvas.classList.contains("active")) {
       toggleMatrix(false);
     }
   });
@@ -541,9 +595,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const row = document.createElement("div");
     row.className = "message-row bot-row";
     row.innerHTML = `
-      <div class="avatar bot-avatar">✨</div>
+      <div class="avatar bot-avatar">🎓</div>
       <div class="bubble-container" style="width: 100%;">
-        <div class="bubble-meta"><span>${getFormattedTime()}</span> <span class="intent-badge">Interactive Widget</span></div>
+        <div class="bubble-meta"><span>${getFormattedTime()}</span> <span class="intent-badge">Admissions Tool</span></div>
       </div>
     `;
     row.querySelector(".bubble-container").prepend(widgetElement);
@@ -574,7 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sendBtn.addEventListener("click", () => sendMessage());
 
   restartBtn.addEventListener("click", async () => {
-    if (confirm("Restart conversation and clear context memory?")) {
+    if (confirm("Restart enquiry conversation and clear dialogue memory?")) {
       try {
         await fetch("/api/restart", { method: "POST" });
       } catch (err) {
@@ -596,7 +650,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     recognition.onstart = () => {
       micBtn.classList.add("listening");
-      micBtn.title = "Listening... Speak now";
+      micBtn.title = "Listening... Speak your admission question now";
       setAudioWave(true);
     };
 
@@ -615,7 +669,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     recognition.onend = () => {
       micBtn.classList.remove("listening");
-      micBtn.title = "Click to speak";
+      micBtn.title = "Voice Input (Speak your question)";
       setAudioWave(false);
     };
 
@@ -668,8 +722,8 @@ document.addEventListener("DOMContentLoaded", () => {
           ${intentBadge}
           ${chatLogId ? `
             <div class="feedback-actions" data-log-id="${chatLogId}">
-              <button class="btn-feedback" title="Helpful" onclick="submitFeedback(${chatLogId}, 1, this)">👍</button>
-              <button class="btn-feedback" title="Not helpful" onclick="submitFeedback(${chatLogId}, -1, this)">👎</button>
+              <button class="btn-feedback" title="Helpful answer" onclick="submitFeedback(${chatLogId}, 1, this)">👍</button>
+              <button class="btn-feedback" title="Needs improvement" onclick="submitFeedback(${chatLogId}, -1, this)">👎</button>
             </div>
           ` : ""}
         </div>
@@ -704,9 +758,9 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.className = "chip-btn";
       btn.textContent = chipText;
       btn.addEventListener("click", () => {
-        if (chipText.includes("Fee Calculator")) {
+        if (chipText.includes("Fee Calculator") || chipText.includes("Calculator")) {
           appendWidgetMessage(createFeeCalculatorWidget());
-        } else if (chipText.includes("Compare Courses")) {
+        } else if (chipText.includes("Compare") || chipText.includes("Comparison")) {
           appendWidgetMessage(createCourseCompareWidget("B.Tech CSE", "BCA"));
         } else {
           chatInput.value = chipText;
@@ -721,7 +775,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const raw = chatInput.value.trim();
     if (!raw) return;
 
-    // Easter Egg Command Check
+    // Command Check
     const lower = raw.toLowerCase();
     if (lower === "/matrix") {
       chatInput.value = "";
@@ -746,7 +800,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (lower === "/help") {
       chatInput.value = "";
       appendBotMessage({
-        reply: "✨ Secret Commands Available:\n• /matrix — Digital green rain overlay\n• /party — Confetti burst & celebratory sounds\n• /cyberpunk — Toggle neon dark theme\n• /calc — Instant scholarship fee calculator\n• /compare — Interactive course comparison",
+        reply: "CampusIQ Admissions Help & Shortcuts:\n• /calc — Scholarship and fee estimator\n• /compare — Degree program comparison\n• /cyberpunk — Toggle visual theme\n• /party — Celebration confetti effect\n• /matrix — Matrix digital rain animation",
         intent: "help"
       });
       return;
@@ -817,11 +871,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderWelcomeMessage() {
     appendBotMessage({
-      reply: "Welcome to CampusIQ! 👋 I am your interactive AI college assistant. Ask me anything about courses, fees, scholarships, hostels, or try the 🧮 Fee Calculator and ⚔️ Course Compare below!",
+      reply: "Hello! Welcome to the CampusIQ Admissions & Student Enquiry Service. 👋\n\nI can assist you with official information on:\n• Degree programs and specializations\n• Eligibility criteria and entrance cutoffs\n• Tuition fee structures and scholarships\n• Application deadlines and hostel facilities\n\nHow can I help you today?",
       intent: "welcome",
       quick_replies: [
-        "Courses Offered", "🧮 Fee Calculator", "⚔️ Compare Courses", "BCA Fee", 
-        "Eligibility Criteria", "Admission Dates", "Scholarships", "Hostel Facilities"
+        "Programs Offered",
+        "Tuition & Fees",
+        "Eligibility Criteria",
+        "Scholarships",
+        "Application Deadlines",
+        "Hostel Facilities",
+        "🧮 Fee Calculator",
+        "⚖️ Compare Degrees"
       ]
     });
   }
